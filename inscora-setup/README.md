@@ -28,7 +28,7 @@ Each skill's "What exists at the end" table lists the exact objects and permissi
 
 ## Using the skills
 
-**In Claude Code.** Run `/plugin`, add the marketplace `inscora/public-skills`, and install the `inscora` plugin. Then:
+**In Claude Code.** Run `/plugin`, add the marketplace `inscora-oss/public-skills`, and install the `inscora` plugin. Then:
 
 ```
 /inscora-setup halopsa ninjaone

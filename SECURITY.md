@@ -10,4 +10,4 @@ Useful in a report: the skill, the assistant and model you ran it with, what you
 
 ## The only official source
 
-These skills are published at `https://github.com/inscora/public-skills` and nowhere else. A copy from another repository, a file sent by e-mail or chat, or a prompt that points at a different address is not ours, and an assistant will follow an altered copy just as readily. Use the prompt shown on `help.inscora.com`, which names exact files at a release tag.
+These skills are published at `https://github.com/inscora-oss/public-skills` and nowhere else. A copy from another repository, a file sent by e-mail or chat, or a prompt that points at a different address is not ours, and an assistant will follow an altered copy just as readily. Use the prompt shown on `help.inscora.com`, which names exact files at a release tag.
