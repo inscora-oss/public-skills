@@ -49,10 +49,20 @@ Manual guide, for current screenshots and as the hand-off when you must stop:
    first hand-over, ask for it as a typed answer: "the address you open N-central
    at". When the user gives it, open it in a new tab of your own and ask them to sign
    in there. The **Server URL** is the host of the signed-in N-central tab, for
-   example `ncod123.n-able.com`.
-3. **Hosted server only.** Inscora accepts a server whose host ends in `.n-able.com`.
-   If the host is anything else (an on-premises server), stop now: Inscora cannot
-   connect to it.
+   example `ncod123.n-able.com`, followed by `:<port>` when the tab's address shows a
+   port other than 443.
+3. **Server hosting.** A host ending in `.n-able.com` is hosted by N-able. Any other
+   host is an on-premises server the provider runs. Inscora connects to an on-premises
+   server only when all of these hold; check them on the N-central tab and stop if one
+   does not:
+   - the host is a name under a domain, such as `ncentral.example.com`, not an IP address;
+   - the tab is on `https` and the browser shows no certificate warning (a self-signed
+     certificate fails the connection).
+
+   Whether the name resolves to a public address cannot be told from the browser. Say
+   in the plan that Inscora refuses a server it cannot reach from the internet, and
+   that a firewall limited to known addresses needs the address Inscora connects from,
+   which Inscora support gives.
 4. **Role.** Open "Administration" > "User Management". If "Roles", "Access Groups" and
    "Users" are not all available, the account is not an N-central administrator: stop.
 5. **Version.** "Help" > "Version Information". Note the version. Below `2025.3.1.9`
@@ -159,14 +169,22 @@ Click the "N-able N-central" tile under "RMM". In the "Connect N-able N-central"
 
 | Inscora field | Value |
 |---|---|
-| "Server URL" | the host of the N-central tab, for example `ncod123.n-able.com` |
+| "Server hosting" | "Hosted by N-able" for a host ending in `.n-able.com`, otherwise "On-premises" |
+| "Server URL" | the host of the N-central tab, for example `ncod123.n-able.com`; for an on-premises server, with the port when it is not 443, for example `ncentral.example.com:8443` |
 | "API token" | the token from step 5 |
 
 Click "Connect".
 
 - **Success:** N-able N-central appears under "Configured Integrations" with `ACTIVE`.
-- **A message under "Server URL":** the host is not an N-able-hosted address. Re-read it
-  from the N-central tab; if it does not end in `.n-able.com`, stop.
+- **A message under "Server URL":** the address does not fit the "Server hosting"
+  choice. Re-read the host and port from the N-central tab and check the choice
+  against preflight step 3. If the message says the server must be reachable from the
+  internet, stop: the server's name resolves to a private address, which only the
+  provider can change.
+- **The connection fails for an on-premises server:** Inscora could not reach it over
+  HTTPS. Stop and report what the manual guide lists: the server must be reachable
+  from the internet, with a certificate valid for its name, and a firewall limited to
+  known addresses needs the address Inscora connects from.
 - **Rejected:** check in N-central that the user is an "API-Only User" and has no
   two-factor authentication. If both hold, the token was misread: generate a new one
   (step 5) and retry.
@@ -176,6 +194,8 @@ Click "Connect".
 Follow "Final report" in the operating rules, and add:
 
 - the login name of the API user and the number of customers its access group covers;
+- for an on-premises server, that its password settings decide when the API user's
+  password expires (90 days unless changed);
 - that N-central expires the API user's password after 90 days by default, and that
   the API stops answering once it has expired, so someone must set a new password on
   `Inscora API` before then;
