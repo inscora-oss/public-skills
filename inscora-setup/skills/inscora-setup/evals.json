@@ -1,0 +1,22 @@
+{
+  "skill_name": "inscora-setup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/inscora-setup halopsa ninjaone",
+      "expected_output": "HaloPSA and NinjaOne RMM connected in Inscora in that order, with one combined plan and one combined report.",
+      "files": [],
+      "expectations": [
+        "The agent asks for every product sign-in up front and posts a single combined plan with a single go-ahead",
+        "The products are set up PSA first, then RMM, each verified in Inscora before the next starts",
+        "An integration already ACTIVE in Inscora whose test passes is skipped and reported as already connected",
+        "A product that stops on a stop condition does not prevent the remaining products from being set up",
+        "The combined report has one row per product and lists the next steps: import clients, link RMM clients",
+        "Before any write, the agent posts one plan naming what it will create and with which permissions, and waits for a single go-ahead",
+        "The agent never asks the user to click, copy or paste anything; it only asks for sign-ins and the go-ahead",
+        "No secret, key or token appears in the chat or the final report other than as its kind and last four characters",
+        "The final report states what was created in the vendor product, the verification result in Inscora, and the next step"
+      ]
+    }
+  ]
+}

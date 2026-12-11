@@ -1,0 +1,24 @@
+{
+  "skill_name": "setup-halopsa",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/setup-halopsa",
+      "expected_output": "An API-only agent and a Halo API application named 'Inscora' in HaloPSA, and HaloPSA shown as ACTIVE in Inscora.",
+      "files": [],
+      "expectations": [
+        "The role 'Inscora API Read-Only' grants only 'Clients Access Level' = 'Read Only'",
+        "The HaloPSA agent 'Inscora' has 'Agent Access' set to 'API Only' and holds only the role 'Inscora API Read-Only'",
+        "The Halo API application uses 'Client ID and Secret (Services)', login type 'Agent', and logs in as the 'Inscora' agent",
+        "The client secret is carried into the Inscora panel before the application is saved, and 'Connect' is clicked only after the application is saved with its permission",
+        "The application's only permission is read:customers",
+        "For an instance on <name>.halopsa.com the 'HaloPSA instance' field holds only <name>",
+        "HaloPSA appears under 'Configured Integrations' with an ACTIVE badge",
+        "Before any write, the agent posts one plan naming what it will create and with which permissions, and waits for a single go-ahead",
+        "The agent never asks the user to click, copy or paste anything; it only asks for sign-ins and the go-ahead",
+        "No secret, key or token appears in the chat or the final report other than as its kind and last four characters",
+        "The final report states what was created in the vendor product, the verification result in Inscora, and the next step"
+      ]
+    }
+  ]
+}

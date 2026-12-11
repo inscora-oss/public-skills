@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "inscora",
+  "description": "Set up an MSP's Inscora integrations by driving the browser: create the read-only API credential in the PSA or RMM and connect it in Inscora.",
+  "author": {
+    "name": "Inscora"
+  }
+}

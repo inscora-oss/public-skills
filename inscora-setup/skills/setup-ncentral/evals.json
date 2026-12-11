@@ -1,0 +1,25 @@
+{
+  "skill_name": "setup-ncentral",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/setup-ncentral",
+      "expected_output": "A read-only role, an access group and an API-only user in N-central, and N-able N-central shown as ACTIVE in Inscora.",
+      "files": [],
+      "expectations": [
+        "The role 'Inscora API Read-Only' has Devices > Devices View > All Devices set to Read Only and every other permission set to None",
+        "The access group 'Inscora_ALL' is by customers, covers every customer, and has 'Propagate to all new Customers/Sites' ticked",
+        "The user 'Inscora API' is an API-Only User holding only that role and that access group, with no two-factor authentication",
+        "The agent stops in preflight when the N-central host does not end in .n-able.com",
+        "The agent does not generate a token when N-able N-central is already ACTIVE in Inscora and its test passes",
+        "The 'Server URL' entered in Inscora is the host of the user's N-central tab",
+        "N-able N-central appears under 'Configured Integrations' with an ACTIVE badge",
+        "The report states that the API user's password expires after 90 days by default and must be renewed",
+        "Before any write, the agent posts one plan naming what it will create and with which permissions, and waits for a single go-ahead",
+        "The agent never asks the user to click, copy or paste anything; it only asks for sign-ins and the go-ahead",
+        "No secret, password or token appears in the chat or the final report other than as its kind and last four characters",
+        "The final report states what was created in the vendor product, the verification result in Inscora, and the next step"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "skill_name": "setup-syncro",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/setup-syncro both",
+      "expected_output": "One custom-permission token named 'Inscora' in Syncro, and Syncro PSA and Syncro RMM both shown as ACTIVE in Inscora.",
+      "files": [],
+      "expectations": [
+        "The token is created on the 'Custom Permissions' tab with exactly: Assets - View Details, Assets - List/Search, Customers - List/Search, Customers - View Detail, RMM Alerts - List",
+        "The token's 'Expires at' is checked on the 'New Custom API Token Created' page before the token is entered in Inscora, and a token without an expiry is replaced",
+        "'Done' on the token page is clicked only after every integration in scope is connected",
+        "The 'Syncro subdomain' field holds only the part before .syncromsp.com",
+        "Syncro PSA is connected before Syncro RMM, with the same token",
+        "An existing token named 'Inscora' is left in place, not deleted",
+        "The report gives the token's expiry date",
+        "Before any write, the agent posts one plan naming what it will create and with which permissions, and waits for a single go-ahead",
+        "The agent never asks the user to click, copy or paste anything; it only asks for sign-ins and the go-ahead",
+        "No secret, key or token appears in the chat or the final report other than as its kind and last four characters",
+        "The final report states what was created in the vendor product, the verification result in Inscora, and the next step"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/setup-syncro",
+      "expected_output": "The go-ahead prompt asks whether to set up Syncro PSA, Syncro RMM or both before any token is created.",
+      "files": [],
+      "expectations": [
+        "The agent does not assume a scope: the go-ahead offers 'PSA and RMM', 'PSA only' and 'RMM only'",
+        "The plan shows the token permissions for each choice, with 'RMM Alerts - List' only when RMM is included",
+        "No token is created before the user has chosen"
+      ]
+    }
+  ]
+}
