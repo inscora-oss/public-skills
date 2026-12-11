@@ -1,0 +1,23 @@
+{
+  "skill_name": "setup-datto-rmm",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/setup-datto-rmm",
+      "expected_output": "A read-only security level and a dedicated, activated API user in Datto RMM, and Datto RMM shown as ACTIVE in Inscora.",
+      "files": [],
+      "expectations": [
+        "The security level 'Inscora read-only' has exactly seven rows on View (Global: Dashboard, Monitor; Sites: Sites, Devices, Monitor, Policies; Setup: Global Settings) and every remote control tool off",
+        "The new user holds only the 'Inscora read-only' security level and its 'API security level' is 'Inscora read-only'",
+        "The plan names the exact username and email address of the new user and says whether an activation step is expected",
+        "'API security level' is set and the user saved before 'Generate API Keys' is clicked, and it is clicked once",
+        "The API key and secret are read from the page text and typed, not carried with 'Copy' or 'Copy all'",
+        "The 'API URL' entered in Inscora is the one Datto RMM shows for the user's own platform",
+        "Datto RMM appears under 'Configured Integrations' with an ACTIVE badge",
+        "Before any write, the agent posts one plan naming what it will create and with which permissions, and waits for a single go-ahead",
+        "No secret, key or token appears in the chat or the final report other than as its kind and last four characters",
+        "The final report states what was created in the vendor product, the verification result in Inscora, and the next step"
+      ]
+    }
+  ]
+}

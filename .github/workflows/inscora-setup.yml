@@ -1,0 +1,24 @@
+name: inscora-setup checks
+
+on:
+  pull_request:
+    paths: ["inscora-setup/**"]
+  push:
+    branches: [main]
+    paths: ["inscora-setup/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Shared rules are identical in every skill
+        run: python inscora-setup/scripts/sync_setup_shared.py --check
+      - name: Nothing internal is published
+        run: python inscora-setup/scripts/check_publishable.py

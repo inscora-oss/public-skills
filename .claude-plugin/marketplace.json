@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "inscora-public-skills",
+  "description": "Open-source skills by Inscora for cybersecurity and cyber insurance workflows",
+  "owner": {
+    "name": "Inscora",
+    "email": "support@inscora.com"
+  },
+  "plugins": [
+    {
+      "name": "inscora",
+      "description": "Set up an MSP's Inscora integrations by driving the browser: create the read-only API credential in the PSA or RMM and connect it in Inscora.",
+      "source": "./inscora-setup",
+      "category": "productivity"
+    }
+  ]
+}

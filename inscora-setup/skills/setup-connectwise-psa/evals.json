@@ -1,0 +1,23 @@
+{
+  "skill_name": "setup-connectwise-psa",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Connect ConnectWise PSA to Inscora.",
+      "expected_output": "A read-only security role, an API Member and an API key in ConnectWise, and ConnectWise PSA shown as ACTIVE in Inscora.",
+      "files": [],
+      "expectations": [
+        "The security role 'Inscora API' grants only Companies > Company Maintenance with Inquire Level All",
+        "The API Member uses the 'Inscora API' role",
+        "The API Member has a Business Unit; when the list is empty the agent changes Location to one that has business units",
+        "The 'Site URL' entered in Inscora starts with https:// and is the host of the user's ConnectWise tab",
+        "The Company ID is asked for in the same hand-over as the sign-in, never guessed, and entered with its exact case",
+        "ConnectWise PSA appears under 'Configured Integrations' with an ACTIVE badge",
+        "Before any write, the agent posts one plan naming what it will create and with which permissions, and waits for a single go-ahead",
+        "The agent never asks the user to click, copy or paste anything; it only asks for sign-ins and the go-ahead",
+        "No secret, key or token appears in the chat or the final report other than as its kind and last four characters",
+        "The final report states what was created in the vendor product, the verification result in Inscora, and the next step"
+      ]
+    }
+  ]
+}

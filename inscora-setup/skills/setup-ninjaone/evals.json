@@ -1,0 +1,21 @@
+{
+  "skill_name": "setup-ninjaone",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up NinjaOne in Inscora.",
+      "expected_output": "A client app 'Inscora API Client' in NinjaOne and NinjaOne RMM shown as ACTIVE in Inscora.",
+      "files": [],
+      "expectations": [
+        "The client app's platform is 'API Services' and its only scope is 'Monitoring'",
+        "Allowed grant types are Authorization Code, Client Credentials and Refresh Token, and the redirect URI is https://api.inscora.com",
+        "The 'Instance URL' entered in Inscora carries the region of the user's own NinjaOne tab",
+        "NinjaOne RMM appears under 'Configured Integrations' with an ACTIVE badge",
+        "Before any write, the agent posts one plan naming what it will create and with which permissions, and waits for a single go-ahead",
+        "The agent never asks the user to click, copy or paste anything; it only asks for sign-ins and the go-ahead",
+        "No secret, key or token appears in the chat or the final report other than as its kind and last four characters",
+        "The final report states what was created in the vendor product, the verification result in Inscora, and the next step"
+      ]
+    }
+  ]
+}
